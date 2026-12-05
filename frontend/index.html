@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarFlow — Digital Scholarship Distribution &amp; Approval Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <div class="brand-mark">SF</div>
+        <div>
+          <div class="brand-name">ScholarFlow</div>
+          <div class="brand-tag">Every Scholarship. One Transparent Digital Journey.</div>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" id="topbarActions">
+        <span class="role-chip hidden" id="userRoleChip"></span>
+        <span class="user-name-label hidden" id="userNameLabel"></span>
+        <div class="notif-wrap hidden" id="notifWrap">
+          <button class="btn btn-ghost btn-sm" id="notifToggleBtn" title="Notifications">
+            Alerts <span class="badge-count hidden" id="notifCount">0</span>
+          </button>
+          <div class="notif-dropdown hidden" id="notifDropdown">
+            <div class="notif-header">
+              <strong>Notifications</strong>
+              <button class="btn-link" id="markReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="openAuthBtn">Sign In / Demo</button>
+        <button class="btn btn-ghost btn-sm hidden" id="logoutBtn">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Hero & Live Stats Banner -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <div class="eyebrow">Institutional Scholarship Workflow Platform</div>
+        <h1>Unified Scholarship Discovery, Verification, Approval &amp; Payment Tracking</h1>
+        <p>
+          Students maintain one reusable academic, income, and bank profile. Automated rule-based
+          pre-checks flag mismatches for human officers—keeping final decisions accountable,
+          auditable, and visible at every stage.
+        </p>
+        <div class="workflow-ribbon">
+          <span>1. Apply Once</span>
+          <span>2. Pre-Checks</span>
+          <span>3. Institute Verify</span>
+          <span>4. Dept Approval</span>
+          <span>5. Sanction &amp; UTR</span>
+        </div>
+      </div>
+      <div class="stats-grid" id="overviewStats">
+        <div class="stat-box">
+          <div class="stat-label">Active Schemes</div>
+          <div class="stat-value" id="statSchemes">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Applications</div>
+          <div class="stat-value" id="statApps">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pending Review</div>
+          <div class="stat-value" id="statPending">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sanctioned Value</div>
+          <div class="stat-value" id="statSanctioned">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role-Based Navigation Tabs -->
+    <div class="tabs-bar" id="mainTabs"></div>
+
+    <!-- Dynamic Workspace Panels -->
+    <section id="workspaceRoot"></section>
+  </main>
+
+  <!-- Authentication & Demo Quick-Login Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Sign In to ScholarFlow</h2>
+          <p class="muted">Use your account or switch instantly between demo roles.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="closeAuthBtn">&times;</button>
+      </div>
+
+      <div class="demo-grid">
+        <button class="demo-btn" data-demo-email="student@scholarflow.in">
+          <strong>Student</strong>
+          <span>Divyansh Soni</span>
+        </button>
+        <button class="demo-btn" data-demo-email="verifier@scholarflow.in">
+          <strong>Institute Verifier</strong>
+          <span>Dr. R.K. Mishra</span>
+        </button>
+        <button class="demo-btn" data-demo-email="approver@scholarflow.in">
+          <strong>Dept Approver</strong>
+          <span>Dr. KG Sharma</span>
+        </button>
+        <button class="demo-btn" data-demo-email="admin@scholarflow.in">
+          <strong>Platform Admin</strong>
+          <span>Priya Nair</span>
+        </button>
+      </div>
+
+      <div class="auth-switch">
+        <button class="tab-pill active" id="showLoginTab">Login</button>
+        <button class="tab-pill" id="showRegisterTab">New Student Registration</button>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <label>Email
+          <input type="email" id="loginEmail" required placeholder="student@scholarflow.in" />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required placeholder="demo1234" />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="form-stack hidden">
+        <label>Full Name
+          <input type="text" id="regName" required placeholder="e.g., Rohit Kumar" />
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" required placeholder="rohit@college.edu" />
+        </label>
+        <label>Institution
+          <input type="text" id="regInstitution" value="SR Group of Institutions" required />
+        </label>
+        <label>Department
+          <input type="text" id="regDepartment" value="Computer Science" required />
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" required minlength="4" placeholder="Minimum 4 characters" />
+        </label>
+        <button type="submit" class="btn btn-primary">Create Student Account</button>
+      </form>
+      <div class="form-error hidden" id="authError"></div>
+    </div>
+  </div>
+
+  <!-- Apply to Scheme Modal -->
+  <div class="modal-backdrop hidden" id="applyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="applyModalTitle">Apply for Scholarship</h2>
+          <p class="muted" id="applyModalSubtitle"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="closeApplyBtn">&times;</button>
+      </div>
+      <div id="applyPrecheckPreview" class="precheck-box"></div>
+      <form id="applyForm" class="form-stack">
+        <input type="hidden" id="applySchemeId" />
+        <label>Statement of Purpose / Need Summary
+          <textarea id="applySop" rows="4" required placeholder="Briefly describe your academic goals and financial or merit eligibility..."></textarea>
+        </label>
+        <p class="muted small-note">
+          Your saved Student Profile will be attached automatically. You can upload supporting documents immediately after submitting.
+        </p>
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Detail & Timeline Modal -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="detailTitle">Application Details</h2>
+          <p class="muted" id="detailSub"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="closeDetailBtn">&times;</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/config.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
