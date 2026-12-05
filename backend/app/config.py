@@ -13,9 +13,11 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _normalize_database_url(raw_url: str) -> str:
-    """Normalize Render/Heroku postgres:// URLs for SQLAlchemy 2.x."""
+    """Normalize Render/Heroku PostgreSQL URLs to use psycopg v3 with SQLAlchemy 2.x."""
     if raw_url.startswith("postgres://"):
-        return raw_url.replace("postgres://", "postgresql://", 1)
+        return raw_url.replace("postgres://", "postgresql+psycopg://", 1)
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg://", 1)
     return raw_url
 
 

@@ -1,5 +1,8 @@
 // ScholarFlow Frontend API Configuration
-// Leave empty ("") when served by FastAPI (local dev or Render single-service).
-// When deploying frontend separately on Vercel, set this to your Render backend URL,
-// e.g.: window.SCHOLARFLOW_API_URL = "https://scholarflow-api.onrender.com";
-window.SCHOLARFLOW_API_URL = window.SCHOLARFLOW_API_URL || "";
+// Uses same-origin ("") locally and on Render, and automatically points
+// Vercel (*.vercel.app) deployments to the Render backend service.
+const isVercelHost =
+  typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app");
+
+window.SCHOLARFLOW_API_URL =
+  window.SCHOLARFLOW_API_URL || (isVercelHost ? "https://scholarflow-w4hm.onrender.com" : "");

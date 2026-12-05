@@ -34,6 +34,18 @@ def _login(client: TestClient, email: str, password: str = "demo1234") -> str:
 
 
 def test_health_and_seeded_schemes(client: TestClient):
+    from app.config import _normalize_database_url
+
+    assert (
+        _normalize_database_url("postgres://user:pw@host/db")
+        == "postgresql+psycopg://user:pw@host/db"
+    )
+    assert (
+        _normalize_database_url("postgresql://user:pw@host/db")
+        == "postgresql+psycopg://user:pw@host/db"
+    )
+    assert _normalize_database_url("sqlite:///./scholarflow.db") == "sqlite:///./scholarflow.db"
+
     res = client.get("/api/health")
     assert res.status_code == 200
     assert res.json()["status"] == "ok"
